@@ -23,7 +23,7 @@ export const NOTES = {
 };
 
 export const HERO_KPIS = [
-  ['38', 'crop disease classes'], ['6', 'soil types'], ['54K+', 'training images'], ['< 2 s', 'time to result'], ['4', 'member team'],
+  ['38', 'crop disease classes'], ['6', 'soil types'], ['54K+', 'training images'], ['< 2 s', 'time to result'],
 ];
 
 export const PAIN_POINTS = [
