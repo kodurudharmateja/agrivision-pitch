@@ -2,8 +2,10 @@
 
 export const SECTIONS = [
   ['overview', 'Overview'], ['problem', 'Problem'], ['solution', 'Solution'], ['product', 'Product'], ['data', 'Data'],
-  ['soil', 'Soil'], ['stack', 'Tech stack'], ['architecture', 'Architecture'], ['roadmap', 'Roadmap'], ['team', 'Team'],
-  ['risks', 'Risks'], ['future', 'Future'], ['close', 'Q&A'],
+  ['soil-why', 'Soil'], ['soil', 'Soil types', 'soil-why'], ['soil-ai', 'Soil AI', 'soil-why'],
+  ['soil-compare', 'Soil properties', 'soil-why'], ['soil-field', 'Soil in the field', 'soil-why'],
+  ['stack', 'Tech stack'], ['risks', 'Risks'], ['future', 'Future'],
+  ['architecture', 'Architecture & Team'], ['close', 'Q&A'],
 ];
 
 export const NOTES = {
@@ -12,11 +14,13 @@ export const NOTES = {
   solution: 'Three steps: capture, analyse, act. Keep it simple. The user never sees the AI, they only see a clear answer and next steps.',
   product: 'Click the Soil analysis tab live. Point out the confidence bars and that every result comes with treatment and prevention. The leaf shown is a real image from the PlantVillage dataset.',
   data: 'Our models learn from 54,305 real, expert-labelled leaf images. These nine are real samples from the dataset. More data plus transfer learning is what gives us high accuracy without a supercomputer.',
+  'soil-why': 'Switch from plants to soil. Quote the two FAO figures: almost all our food starts in soil, and a third of the world\'s soil is already degraded. Then the gap: a lab test takes days or weeks, so most farmers pick a crop by habit or guesswork.',
   soil: 'Click two or three soil types. The model identifies the soil, then our knowledge base recommends crops and care tips. That turns a prediction into a business decision for the farmer.',
+  'soil-ai': 'Walk the five boxes left to right. Stress the quality check first: a bad photo is rejected before it reaches the model. Then show the sample response: soil type, confidence, top 3, and the crop list that comes from our knowledge base, not from the model.',
+  'soil-compare': 'Click through the four properties. Black and clay hold water but drain badly, sandy drains fast but holds nothing. This is exactly the knowledge our rules use to turn a soil label into crop and care advice.',
+  'soil-field': 'Be honest about scope: we do not replace a lab test. We give a fast first answer in the field and suggest a lab test for exact nutrient values. Finish with the four photo tips that the app shows the farmer.',
   stack: 'This is how we build it. React front end, Python FastAPI back end, TensorFlow for the models, SQLite and JSON for data, Docker, GitHub and cloud hosting for deployment. All industry-standard and free.',
-  architecture: 'Walk the request: the React app sends the photo to our REST API, the image pipeline cleans it, the model predicts, the knowledge base adds advice, and JSON comes back in under two seconds. Show the sample response.',
-  roadmap: 'Eight weeks, three reviews. Work runs in parallel, so front end, back end and models are built at the same time and we have a working demo by week six.',
-  team: 'Four owners, four areas: front end, back end, machine learning, and data plus QA. Everyone uses Git and code review, so each of us can explain the whole system.',
+  architecture: 'Walk the request left to right: the React app sends the photo to our REST API, the image pipeline cleans it, the model predicts, the knowledge base adds advice, and JSON comes back in under two seconds. Then drop to the bottom row: each of the four of us owns one layer of this diagram, front end, back end, machine learning, and data plus QA, and we all review each other\'s code on GitHub.',
   risks: 'Show we have thought about risk. Every limitation has a concrete mitigation. That is what a real product team does.',
   future: 'Where this goes next: an offline mobile app, regional languages with voice, and weather-based disease alerts.',
   close: 'Summarise in one sentence, thank the panel and invite questions.',
@@ -134,4 +138,42 @@ export const FUTURE = [
   ['4915', 'Mobile app', 'React Native app with an offline TensorFlow Lite model for areas with no internet.'],
   ['41656', 'Regional languages', 'Telugu and Hindi interface with voice output for every result.'],
   ['47274', 'Smart alerts', 'Weather API integration to warn farmers before disease risk rises.'],
+];
+
+// ---------- Soil section pages ----------
+
+export const SOIL_PAIN = [
+  ['No quick test.', 'A lab soil test takes days or weeks and needs a sample sent away.'],
+  ['Crops chosen by habit.', 'Most farmers repeat last season\'s crop instead of matching the soil.'],
+  ['Wasted water and fertiliser.', 'The wrong care for a soil type costs money and lowers the yield.'],
+];
+
+export const SOIL_FLOW = [
+  ['Capture', 'Soil photo', 'Farmer uploads a clear, top-down photo of the soil'],
+  ['Quality check', 'OpenCV', 'Rejects blurry, dark or cluttered photos'],
+  ['Preprocess', 'Pillow + NumPy', 'Crop, resize to 224 × 224, normalise colour'],
+  ['Classify', 'MobileNetV2 (TensorFlow)', 'Transfer-learned CNN predicts 1 of 6 soil types'],
+  ['Advise', 'JSON knowledge base', 'Soil-crop rules add crops and care tips'],
+];
+
+// Relative ratings 1 (low) to 5 (high), simplified from standard soil science references
+export const SOIL_PROPS = [
+  ['Water holding', 'How much moisture the soil keeps after rain or irrigation. High means less frequent watering.', [3, 5, 2, 2, 5, 1]],
+  ['Drainage', 'How fast extra water drains away. Poor drainage means waterlogging and root rot.', [4, 1, 4, 4, 1, 5]],
+  ['Natural fertility', 'Nutrients already present, such as potash, lime and iron, before any fertiliser is added.', [5, 4, 2, 1, 4, 1]],
+  ['Workability', 'How easy the soil is to plough and dig. Sticky or hard soils need the right timing.', [5, 2, 4, 3, 1, 5]],
+];
+
+export const LAB_VS_APP = [
+  ['Time to result', 'Days to weeks', 'Under 2 seconds'],
+  ['What you need', 'Sample, lab, trained staff', 'Any phone camera'],
+  ['Output', 'Exact pH and N-P-K values', 'Soil type, crops and care tips'],
+  ['Best for', 'Precise fertiliser planning', 'A fast first decision in the field'],
+];
+
+export const SOIL_PHOTO_TIPS = [
+  'Shoot in daylight, without flash or deep shadow',
+  'Clear away leaves, stones and roots first',
+  'Hold the phone 20 to 30 cm above the soil',
+  'Take the photo top-down, filling the frame',
 ];

@@ -6,11 +6,13 @@ import Problem from './components/Problem.jsx';
 import Solution from './components/Solution.jsx';
 import Product from './components/Product.jsx';
 import DataSection from './components/DataSection.jsx';
+import SoilWhy from './components/SoilWhy.jsx';
 import Soil from './components/Soil.jsx';
+import SoilAI from './components/SoilAI.jsx';
+import SoilCompare from './components/SoilCompare.jsx';
+import SoilField from './components/SoilField.jsx';
 import TechStack from './components/TechStack.jsx';
 import Architecture from './components/Architecture.jsx';
-import Roadmap from './components/Roadmap.jsx';
-import Team from './components/Team.jsx';
 import Risks from './components/Risks.jsx';
 import Future from './components/Future.jsx';
 import Close from './components/Close.jsx';
@@ -26,13 +28,15 @@ export default function App() {
         <Solution />
         <Product />
         <DataSection />
+        <SoilWhy />
         <Soil />
+        <SoilAI />
+        <SoilCompare />
+        <SoilField />
         <TechStack />
-        <Architecture />
-        <Roadmap />
-        <Team />
         <Risks />
         <Future />
+        <Architecture />
         <Close />
       </main>
       <PresenterControls
